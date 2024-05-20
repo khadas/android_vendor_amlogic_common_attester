@@ -1,0 +1,9 @@
+on property:sys.boot_completed=1
+	start vendor.tee_attest
+
+service vendor.tee_attest /vendor/bin/tee_attest
+	class late_start
+	oneshot
+	user root
+	group system
+	seclabel u:r:tee:s0

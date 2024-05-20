@@ -1,0 +1,41 @@
+package {
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "vendor_amlogic_common_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    //   legacy_proprietary
+    default_applicable_licenses: ["vendor_amlogic_common_license"],
+}
+
+bootstrap_go_package {
+    name: "soong-tee_attest",
+    pkgPath: "android/soong/vendor/amlogic/common/attest/ca",
+    deps: [
+        "blueprint",
+        "blueprint-pathtools",
+        "soong",
+        "soong-android",
+        "soong-cc",
+        "soong-genrule",
+    ],
+    srcs: [
+        "tee_attest.go",
+    ],
+    pluginFor: ["soong_build"],
+}
+
+attest_go_defaults {
+    name: "attest_go_defaults",
+}
+
+cc_prebuilt_binary {
+    name: "tee_attest",
+    defaults: ["attest_go_defaults"],
+
+	check_elf_files: false,
+
+    strip: {
+        none:true,
+    },
+}
