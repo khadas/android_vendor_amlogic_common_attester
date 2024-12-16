@@ -46,6 +46,10 @@ func attest_go_DefaultsFactory() (android.Module) {
              fmt.Println("tee_attest for", tdk_ver)
              p.Arch.Arm.Srcs = []string{"v3.18.0/bin/tee_attest"}
              p.Arch.Arm64.Srcs = []string{"v3.18.0/bin64/tee_attest"}
+         } else if (tdk_ver == "TDK44") {
+             fmt.Println("tee_attest for", tdk_ver)
+             p.Arch.Arm.Srcs = []string{"v4.4.0/bin/tee_attest"}
+             p.Arch.Arm64.Srcs = []string{"v4.4.0/bin64/tee_attest"}
          } else {
              fmt.Println("No tee_attest for unknown TDK version")
              p.Enabled = proptools.BoolPtr(false)
