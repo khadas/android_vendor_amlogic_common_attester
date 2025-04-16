@@ -5,5 +5,5 @@ service vendor.tee_attest /vendor/bin/tee_attest
 	class late_start
 	oneshot
 	user root
-	group system
+	group system media_rw everybody
 	seclabel u:r:tee:s0
